@@ -17,30 +17,22 @@ if not MODEL_PATH.exists() or not VECTORIZER_PATH.exists():
 st.set_page_config(page_title="Spam & Scam Detector", page_icon="🛡️", layout="centered")
 
 SPAM_SMS_EXAMPLE = (
-    "URGENT NOTICE: Congratulations! Your mobile number has been randomly selected as today's "
-    "£1,000 CASH PRIZE winner in our weekly customer reward draw. To claim your free prize "
-    "before midnight, reply CLAIM to 80086 or call 09061701461 immediately. Standard msg rates apply."
+    "Congratulations! You have won a $1000 Walmart gift card. Click here to claim your prize now: "
+    "http://bit.ly/free-money"
 )
 SPAM_EMAIL_EXAMPLE = (
-    "Dear Valued Customer,\n\n"
-    "URGENT SECURITY ALERT: Our automated fraud system detected unusual login activity on your "
-    "online banking account, and your account access has been temporarily limited. You have also "
-    "been selected to claim a £500 loyalty cash bonus upon verification.\n\n"
-    "Please click http://secure-verify-account-claim.com immediately to confirm your account "
-    "details and claim your cash reward, or your account will be permanently suspended within 24 hours.\n\n"
-    "Customer Security Team"
+    "URGENT: Your bank account has been suspended. We detected unusual activity. Please verify "
+    "your identity immediately at http://secure-login-update.com to avoid permanent closure."
 )
 NORMAL_SMS_EXAMPLE = (
-    "Hey! Are we still meeting for lunch at 12:30 today near the downtown café? "
-    "I just finished my morning class and I'm walking over now. Let me know if you want me "
-    "to grab us a table outside before it gets busy."
+    "Hey, I am running a bit late for the meeting. I will be there in 10 minutes. See you soon!"
 )
 NORMAL_EMAIL_EXAMPLE = (
-    "Hi everyone,\n\n"
-    "I've uploaded the updated presentation slides and meeting agenda for tomorrow morning's "
-    "project review to our shared folder. Could you please look over the timeline section "
-    "before our sync on Friday afternoon and let me know if anything needs adjusting?\n\n"
-    "Thanks,\nAlex"
+    "Hi Team, please find attached the meeting notes from our discussion yesterday. Let me know "
+    "if you have any questions before our next call."
+)
+SPAM_PHONE_EXAMPLE = (
+    "Call this number immediately to claim your tax refund: 1-800-555-0199"
 )
 
 
@@ -410,6 +402,12 @@ with st.sidebar:
         use_container_width=True,
         on_click=set_message_text,
         args=(NORMAL_EMAIL_EXAMPLE,),
+    )
+    st.button(
+        "📞 Spam Phone Number",
+        use_container_width=True,
+        on_click=set_message_text,
+        args=(SPAM_PHONE_EXAMPLE,),
     )
 
 st.markdown('<span class="hero-badge">🛡️ AI Risk Assessment</span>', unsafe_allow_html=True)
