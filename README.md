@@ -1,8 +1,8 @@
 # SpamShield AI 🛡️
 
-[![Click here to try the Live App](https://img.shields.io/badge/🚀_Click_here_to_try_the_Live_App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://YOUR-STREAMLIT-APP-URL.streamlit.app)
+[![Click here to try the Live App](https://img.shields.io/badge/🚀_Click_here_to_try_the_Live_App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://spamsheid-aiio-6wfsgcddnaaz3ptbappdrax.streamlit.app/)
 
-> **Live Demo:** Replace `https://YOUR-STREAMLIT-APP-URL.streamlit.app` above once deployed on Streamlit Community Cloud.
+**Live Demo:** https://spamsheid-aiio-6wfsgcddnaaz3ptbappdrax.streamlit.app/
 
 An interactive machine learning web application built with **Streamlit** and **scikit-learn** that classifies pasted emails and SMS messages as **Legitimate Email ✅** or **SPAM Detected 🚫** in real time, complete with a confidence meter and top suspicious keyword highlighting.
 
