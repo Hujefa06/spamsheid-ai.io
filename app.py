@@ -17,22 +17,17 @@ if not MODEL_PATH.exists() or not VECTORIZER_PATH.exists():
 st.set_page_config(page_title="Spam & Scam Detector", page_icon="🛡️", layout="centered")
 
 SPAM_SMS_EXAMPLE = (
-    "Congratulations! You have won a $1000 Walmart gift card. Click here to claim your prize now: "
-    "http://bit.ly/free-money"
+    "URGENT: Your parcel could not be delivered due to an unpaid fee of $2.99. "
+    "Please update your payment details here immediately: http://bit.ly/track-package-now"
 )
 SPAM_EMAIL_EXAMPLE = (
-    "URGENT: Your bank account has been suspended. We detected unusual activity. Please verify "
-    "your identity immediately at http://secure-login-update.com to avoid permanent closure."
-)
-NORMAL_SMS_EXAMPLE = (
-    "Hey, I am running a bit late for the meeting. I will be there in 10 minutes. See you soon!"
-)
-NORMAL_EMAIL_EXAMPLE = (
-    "Hi Team, please find attached the meeting notes from our discussion yesterday. Let me know "
-    "if you have any questions before our next call."
+    "Dear Customer, we detected a login attempt from an unrecognized device. "
+    "If this was not you, please secure your account immediately by clicking: "
+    "http://secure-bank-login-verify.com"
 )
 SPAM_PHONE_EXAMPLE = (
-    "Call this number immediately to claim your tax refund: 1-800-555-0199"
+    "Congratulations! You've won a $500 gift card. "
+    "Call 1-800-555-0199 now to claim your prize before it expires."
 )
 
 
@@ -85,6 +80,8 @@ def get_top_spam_keywords(
 
 def set_message_text(value: str) -> None:
     st.session_state["message_input"] = value
+    if "screenshot_message_input" in st.session_state:
+        st.session_state["screenshot_message_input"] = ""
 
 
 def inject_custom_css() -> None:
@@ -93,10 +90,9 @@ def inject_custom_css() -> None:
         <style>
         .stApp {
             background:
-                radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.35) 0%, transparent 42%),
-                radial-gradient(circle at 88% 15%, rgba(168, 85, 247, 0.38) 0%, transparent 45%),
-                radial-gradient(circle at 55% 88%, rgba(34, 211, 238, 0.25) 0%, transparent 48%),
-                linear-gradient(135deg, #0f172a 0%, #1e1b4b 45%, #2563eb 82%, #0891b2 100%);
+                radial-gradient(circle at 18% 20%, rgba(0, 245, 255, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 82% 75%, rgba(168, 85, 247, 0.2) 0%, transparent 45%),
+                linear-gradient(135deg, #0f0c29 0%, #302b63 52%, #24243e 100%);
             background-attachment: fixed;
             color: #f8fafc;
         }
@@ -104,118 +100,165 @@ def inject_custom_css() -> None:
             background: transparent;
         }
         [data-testid="stSidebar"] {
-            background: rgba(10, 15, 35, 0.72);
+            background: rgba(11, 9, 32, 0.78);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border-right: 1px solid rgba(255, 255, 255, 0.14);
+            border-right: 1px solid rgba(0, 245, 255, 0.18);
         }
         [data-testid="stSidebar"] * {
-            color: #e2e8f0;
+            color: #cbd5e1;
         }
         [data-testid="stSidebar"] h1,
         [data-testid="stSidebar"] h2,
         [data-testid="stSidebar"] h3 {
-            color: #ffffff;
+            color: #f8fafc;
         }
         [data-testid="stSidebar"] div.stButton > button {
-            background: rgba(255, 255, 255, 0.08);
+            background: rgba(30, 27, 75, 0.65);
             color: #f8fafc;
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            border-radius: 10px;
+            border: 1px solid rgba(0, 245, 255, 0.28);
+            border-radius: 12px;
             backdrop-filter: blur(8px);
-            transition: all 0.18s ease;
+            transition: all 0.2s ease;
         }
         [data-testid="stSidebar"] div.stButton > button:hover {
-            background: rgba(56, 189, 248, 0.22);
-            border-color: rgba(125, 211, 252, 0.55);
+            background: rgba(0, 245, 255, 0.16);
+            border-color: #00f5ff;
+            box-shadow: 0 0 16px rgba(0, 245, 255, 0.28);
             color: #ffffff;
         }
         .block-container {
-            padding-top: 2.5rem;
-            padding-bottom: 3rem;
-            max-width: 760px;
+            margin-top: 1.8rem;
+            margin-bottom: 2.5rem;
+            padding: 2.2rem 2.2rem 2.4rem 2.2rem;
+            max-width: 790px;
+            background: rgba(15, 12, 41, 0.56);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 245, 255, 0.24);
+            border-radius: 24px;
+            box-shadow:
+                0 24px 60px rgba(0, 0, 0, 0.55),
+                0 0 32px rgba(0, 245, 255, 0.1);
         }
         .hero-badge {
             display: inline-block;
-            background: rgba(255, 255, 255, 0.14);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(186, 230, 253, 0.4);
-            color: #e0f2fe;
+            background: rgba(0, 245, 255, 0.12);
+            border: 1px solid rgba(0, 245, 255, 0.45);
+            color: #67e8f9;
             font-size: 0.78rem;
             font-weight: 700;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
-            padding: 0.35rem 0.85rem;
+            padding: 0.35rem 0.9rem;
             border-radius: 999px;
             margin-bottom: 0.85rem;
+            box-shadow: 0 0 14px rgba(0, 245, 255, 0.2);
         }
         .hero-title {
             color: #ffffff;
-            font-size: 2.55rem;
+            font-size: 2.6rem;
             font-weight: 800;
             line-height: 1.15;
             margin: 0 0 0.55rem 0;
             letter-spacing: -0.02em;
-            text-shadow: 0 4px 20px rgba(15, 23, 42, 0.35);
+            text-shadow:
+                0 0 14px rgba(0, 245, 255, 0.65),
+                0 0 32px rgba(56, 189, 248, 0.35);
         }
         .hero-subtitle {
-            color: #e2e8f0;
-            font-size: 1.06rem;
-            line-height: 1.55;
-            margin: 0 0 1.6rem 0;
+            color: #cbd5e1;
+            font-size: 1.04rem;
+            line-height: 1.6;
+            margin: 0 0 1.4rem 0;
         }
+        /* Tabs styling with neon underline */
+        [data-baseweb="tab-list"] {
+            gap: 1.25rem;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+            margin-bottom: 0.9rem;
+        }
+        [data-baseweb="tab"] {
+            color: #94a3b8 !important;
+            font-weight: 600 !important;
+            padding: 0.6rem 0.25rem !important;
+            background: transparent !important;
+        }
+        [data-baseweb="tab"][aria-selected="true"] {
+            color: #00f5ff !important;
+            text-shadow: 0 0 10px rgba(0, 245, 255, 0.45);
+        }
+        [data-baseweb="tab-highlight"] {
+            background: linear-gradient(90deg, #00f5ff 0%, #a855f7 100%) !important;
+            height: 3px !important;
+            box-shadow: 0 0 12px rgba(0, 245, 255, 0.85);
+            border-radius: 999px;
+        }
+        /* Dark glass text area */
         [data-testid="stTextArea"] > div > div {
-            background: rgba(255, 255, 255, 0.84);
+            background: rgba(17, 24, 39, 0.68);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.55);
+            border: 1px solid rgba(125, 211, 252, 0.28);
             border-radius: 16px;
-            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.25);
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.35);
             padding: 0.35rem;
         }
         [data-testid="stTextArea"] textarea {
             background: transparent;
-            color: #0f172a;
-            font-size: 1rem;
+            color: #f8fafc !important;
+            caret-color: #00f5ff;
+            font-size: 0.98rem;
             line-height: 1.6;
         }
         [data-testid="stTextArea"] textarea::placeholder {
-            color: #64748b;
+            color: #94a3b8;
         }
         [data-testid="stTextArea"] > div > div:focus-within {
-            border-color: #38bdf8;
+            border-color: #00f5ff;
             box-shadow:
-                0 0 0 3px rgba(56, 189, 248, 0.35),
-                0 14px 36px rgba(15, 23, 42, 0.3);
+                0 0 0 2px rgba(0, 245, 255, 0.35),
+                0 0 22px rgba(0, 245, 255, 0.18);
         }
+        [data-testid="stFileUploader"] section {
+            background: rgba(17, 24, 39, 0.6);
+            border: 1px dashed rgba(0, 245, 255, 0.4);
+            border-radius: 16px;
+            color: #e2e8f0;
+        }
+        [data-testid="stFileUploader"] section * {
+            color: #e2e8f0;
+        }
+        /* Neon gradient primary button */
         div.stButton > button[kind="primary"] {
-            background: linear-gradient(135deg, #00c6ff 0%, #3b82f6 45%, #8b5cf6 100%);
+            background: linear-gradient(90deg, #00f5ff 0%, #3b82f6 48%, #a855f7 100%);
             color: #ffffff;
             border: 1px solid rgba(255, 255, 255, 0.35);
             border-radius: 14px;
-            padding: 0.8rem 1.35rem;
-            font-weight: 700;
+            padding: 0.85rem 1.4rem;
+            font-weight: 800;
             font-size: 1.05rem;
-            letter-spacing: 0.01em;
+            letter-spacing: 0.02em;
+            margin-top: 0.45rem;
             box-shadow:
-                0 10px 28px rgba(59, 130, 246, 0.45),
-                0 0 18px rgba(139, 92, 246, 0.35);
+                0 8px 26px rgba(0, 245, 255, 0.28),
+                0 0 22px rgba(168, 85, 247, 0.32);
             transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
         }
         div.stButton > button[kind="primary"]:hover {
             transform: translateY(-2px);
-            filter: brightness(1.08);
+            filter: brightness(1.1);
             box-shadow:
-                0 14px 34px rgba(59, 130, 246, 0.6),
-                0 0 26px rgba(139, 92, 246, 0.5);
+                0 12px 34px rgba(0, 245, 255, 0.5),
+                0 0 30px rgba(168, 85, 247, 0.55);
         }
         div.stButton > button[kind="primary"]:active {
             transform: translateY(0);
         }
+        /* Dark glass result dashboard */
         .risk-dashboard {
             display: grid;
-            grid-template-columns: 1.55fr 1fr;
+            grid-template-columns: 1.5fr 1fr;
             gap: 1rem;
             align-items: stretch;
             margin-top: 0.75rem;
@@ -223,7 +266,7 @@ def inject_custom_css() -> None:
         }
         .risk-card {
             border-radius: 18px;
-            padding: 1.4rem 1.5rem;
+            padding: 1.45rem 1.5rem;
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             display: flex;
@@ -231,20 +274,20 @@ def inject_custom_css() -> None:
             justify-content: center;
         }
         .risk-card-high {
-            background: rgba(255, 245, 245, 0.92);
-            border: 1px solid rgba(254, 202, 202, 0.95);
-            border-left: 7px solid #ef4444;
+            background: rgba(127, 29, 29, 0.42);
+            border: 1px solid rgba(248, 113, 113, 0.52);
+            border-left: 6px solid #ff3b5c;
             box-shadow:
-                0 14px 36px rgba(15, 23, 42, 0.28),
-                0 0 24px rgba(239, 68, 68, 0.28);
+                0 14px 36px rgba(0, 0, 0, 0.42),
+                0 0 28px rgba(255, 59, 92, 0.28);
         }
         .risk-card-low {
-            background: rgba(240, 253, 244, 0.92);
-            border: 1px solid rgba(187, 247, 208, 0.95);
-            border-left: 7px solid #10b981;
+            background: rgba(6, 78, 59, 0.42);
+            border: 1px solid rgba(52, 211, 153, 0.52);
+            border-left: 6px solid #00f5a0;
             box-shadow:
-                0 14px 36px rgba(15, 23, 42, 0.28),
-                0 0 24px rgba(16, 185, 129, 0.26);
+                0 14px 36px rgba(0, 0, 0, 0.42),
+                0 0 28px rgba(0, 245, 160, 0.24);
         }
         .result-icon {
             text-align: center;
@@ -253,38 +296,41 @@ def inject_custom_css() -> None:
         .result-icon img {
             display: block;
             margin: 0 auto;
+            filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.45));
         }
         .risk-title-high {
-            color: #991b1b;
+            color: #fecaca;
             font-size: 1.38rem;
             font-weight: 800;
             text-align: center;
             margin: 0 0 0.45rem 0;
-            letter-spacing: 0.01em;
+            letter-spacing: 0.02em;
+            text-shadow: 0 0 14px rgba(255, 59, 92, 0.45);
         }
         .risk-title-low {
-            color: #065f46;
+            color: #a7f3d0;
             font-size: 1.38rem;
             font-weight: 800;
             text-align: center;
             margin: 0 0 0.45rem 0;
-            letter-spacing: 0.01em;
+            letter-spacing: 0.02em;
+            text-shadow: 0 0 14px rgba(0, 245, 160, 0.45);
         }
         .risk-subtitle {
-            color: #1e293b;
+            color: #e2e8f0;
             font-size: 0.95rem;
             text-align: center;
             margin: 0;
             line-height: 1.5;
         }
         .score-card {
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(15, 23, 42, 0.65);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.65);
+            border: 1px solid rgba(148, 163, 184, 0.25);
             border-radius: 18px;
-            padding: 1.3rem 1.25rem;
-            box-shadow: 0 14px 36px rgba(15, 23, 42, 0.24);
+            padding: 1.35rem 1.25rem;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -292,63 +338,116 @@ def inject_custom_css() -> None:
             text-align: center;
         }
         .score-label {
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: #475569;
-            margin-bottom: 0.35rem;
+            letter-spacing: 0.08em;
+            color: #94a3b8;
+            margin-bottom: 0.4rem;
         }
         .score-value-high {
-            font-size: 2.1rem;
+            font-size: 1.95rem;
             font-weight: 800;
-            color: #dc2626;
-            line-height: 1.1;
-            margin-bottom: 0.65rem;
+            color: #ff6b81;
+            line-height: 1.15;
+            margin-bottom: 0.7rem;
+            text-shadow: 0 0 14px rgba(255, 59, 92, 0.45);
         }
         .score-value-low {
-            font-size: 2.1rem;
+            font-size: 1.95rem;
             font-weight: 800;
-            color: #059669;
-            line-height: 1.1;
-            margin-bottom: 0.65rem;
+            color: #34d399;
+            line-height: 1.15;
+            margin-bottom: 0.7rem;
+            text-shadow: 0 0 14px rgba(0, 245, 160, 0.45);
         }
         .gauge-track {
             width: 100%;
             height: 10px;
-            background: #e2e8f0;
+            background: rgba(255, 255, 255, 0.12);
             border-radius: 999px;
             overflow: hidden;
-            margin-bottom: 0.65rem;
+            margin-bottom: 0.7rem;
         }
         .gauge-fill-high {
             height: 100%;
             border-radius: 999px;
-            background: linear-gradient(90deg, #f97316 0%, #dc2626 100%);
+            background: linear-gradient(90deg, #f97316 0%, #ff3b5c 100%);
+            box-shadow: 0 0 12px rgba(255, 59, 92, 0.65);
         }
         .gauge-fill-low {
             height: 100%;
             border-radius: 999px;
-            background: linear-gradient(90deg, #34d399 0%, #059669 100%);
+            background: linear-gradient(90deg, #00f5ff 0%, #00f5a0 100%);
+            box-shadow: 0 0 12px rgba(0, 245, 160, 0.6);
         }
         .score-confidence {
-            font-size: 0.86rem;
+            font-size: 0.88rem;
             font-weight: 600;
-            color: #334155;
+            color: #cbd5e1;
         }
-        @media (max-width: 640px) {
-            .risk-dashboard {
-                grid-template-columns: 1fr;
-            }
+        /* How it works section */
+        .how-title {
+            color: #f8fafc;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin: 0.25rem 0 0.9rem 0;
+            letter-spacing: 0.01em;
+        }
+        .how-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.85rem;
+        }
+        .how-step {
+            background: rgba(15, 23, 42, 0.56);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 245, 255, 0.2);
+            border-radius: 16px;
+            padding: 1.1rem 1rem;
+        }
+        .how-num {
+            display: inline-block;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #00f5ff;
+            background: rgba(0, 245, 255, 0.12);
+            border: 1px solid rgba(0, 245, 255, 0.35);
+            padding: 0.2rem 0.55rem;
+            border-radius: 8px;
+            margin-bottom: 0.55rem;
+        }
+        .how-text {
+            color: #e2e8f0;
+            font-size: 0.92rem;
+            font-weight: 600;
+            line-height: 1.45;
+            margin: 0;
         }
         [data-testid="stAlert"] {
+            background: rgba(15, 23, 42, 0.72) !important;
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             border-radius: 14px !important;
-            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22);
+            border: 1px solid rgba(148, 163, 184, 0.28) !important;
+            color: #f8fafc !important;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+        }
+        [data-testid="stAlert"] * {
+            color: #f8fafc !important;
         }
         hr {
-            border-color: rgba(255, 255, 255, 0.2) !important;
+            border-color: rgba(148, 163, 184, 0.22) !important;
+        }
+        @media (max-width: 640px) {
+            .block-container {
+                padding: 1.4rem 1rem;
+            }
+            .risk-dashboard,
+            .how-grid {
+                grid-template-columns: 1fr;
+            }
         }
         </style>
         """,
@@ -358,6 +457,8 @@ def inject_custom_css() -> None:
 
 if "message_input" not in st.session_state:
     st.session_state["message_input"] = ""
+if "screenshot_message_input" not in st.session_state:
+    st.session_state["screenshot_message_input"] = ""
 
 inject_custom_css()
 model, vectorizer = load_artifacts()
@@ -365,8 +466,8 @@ model, vectorizer = load_artifacts()
 with st.sidebar:
     st.header("About this tool")
     st.write(
-        "**SpamShield AI** scans emails and SMS messages locally using a TF-IDF "
-        "vectorizer and Multinomial Naive Bayes classifier (~98% test accuracy)."
+        "**SpamShield AI** scans suspicious emails, SMS messages, and phone scam alerts "
+        "locally using TF-IDF and Multinomial Naive Bayes (~98% test accuracy)."
     )
     st.caption("Runs 100% offline using pre-trained local model artifacts.")
 
@@ -392,48 +493,58 @@ with st.sidebar:
         args=(SPAM_EMAIL_EXAMPLE,),
     )
     st.button(
-        "✅ Normal SMS",
-        use_container_width=True,
-        on_click=set_message_text,
-        args=(NORMAL_SMS_EXAMPLE,),
-    )
-    st.button(
-        "💼 Normal Email",
-        use_container_width=True,
-        on_click=set_message_text,
-        args=(NORMAL_EMAIL_EXAMPLE,),
-    )
-    st.button(
-        "📞 Spam Phone Number",
+        "📞 Spam Phone",
         use_container_width=True,
         on_click=set_message_text,
         args=(SPAM_PHONE_EXAMPLE,),
     )
 
-st.markdown('<span class="hero-badge">🛡️ AI Risk Assessment</span>', unsafe_allow_html=True)
+st.markdown('<span class="hero-badge">🛡️ Cyberpunk Threat Scanner</span>', unsafe_allow_html=True)
 st.markdown('<h1 class="hero-title">Is this email a threat?</h1>', unsafe_allow_html=True)
 st.markdown(
-    '<p class="hero-subtitle">Paste a suspicious message or email. We\'ll tell you '
-    "how risky it looks and what to do next.</p>",
+    '<p class="hero-subtitle">Paste a suspicious message or upload a screenshot. '
+    "We'll evaluate the threat score and highlight red-flag keywords.</p>",
     unsafe_allow_html=True,
 )
 
-user_message = st.text_area(
-    "Message or Email Content",
-    height=250,
-    placeholder="Paste your email or SMS text here...",
-    label_visibility="collapsed",
-    key="message_input",
-)
+tab_text, tab_screenshot = st.tabs(["Paste Text", "Upload Screenshot"])
+
+with tab_text:
+    user_message = st.text_area(
+        "Message or Email Content",
+        height=240,
+        placeholder="Paste your email or SMS text here...",
+        label_visibility="collapsed",
+        key="message_input",
+    )
+
+with tab_screenshot:
+    uploaded_image = st.file_uploader(
+        "Upload a screenshot (.png, .jpg, .jpeg)",
+        type=["png", "jpg", "jpeg"],
+    )
+    if uploaded_image is not None:
+        st.image(uploaded_image, use_container_width=True)
+        st.caption(
+            "Note: For accurate ML text analysis, please also paste the text from the screenshot below."
+        )
+    screenshot_text = st.text_area(
+        "Text from Screenshot",
+        height=140,
+        placeholder="Paste the text from your uploaded screenshot here...",
+        label_visibility="collapsed",
+        key="screenshot_message_input",
+    )
 
 analyze_clicked = st.button("🔍 Analyze for Scams", type="primary", use_container_width=True)
 
 if analyze_clicked:
-    if not user_message.strip():
+    active_message = screenshot_text.strip() if screenshot_text.strip() else user_message.strip()
+    if not active_message:
         st.warning("Please enter a message first")
     else:
         st.divider()
-        cleaned = clean_text(user_message)
+        cleaned = clean_text(active_message)
         features = vectorizer.transform([cleaned])
         prediction = int(model.predict(features)[0])
         probabilities = model.predict_proba(features)[0]
@@ -502,3 +613,25 @@ if analyze_clicked:
         )
         if suspicious_words:
             st.warning(f"⚠️ Suspicious keywords detected: {', '.join(suspicious_words)}")
+
+st.divider()
+st.markdown('<h3 class="how-title">How it works</h3>', unsafe_allow_html=True)
+st.markdown(
+    """
+    <div class="how-grid">
+        <div class="how-step">
+            <span class="how-num">01</span>
+            <p class="how-text">Paste Message or Upload Image</p>
+        </div>
+        <div class="how-step">
+            <span class="how-num">02</span>
+            <p class="how-text">AI scans for suspicious patterns</p>
+        </div>
+        <div class="how-step">
+            <span class="how-num">03</span>
+            <p class="how-text">Review Threat Score and Indicators</p>
+        </div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
