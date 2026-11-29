@@ -24,6 +24,10 @@ python train_model.py
 streamlit run app.py
 ```
 
+## Offline Usage
+- After the first `python train_model.py` (which downloads the dataset once and saves `model.pkl` and `vectorizer.pkl`), the app runs fully offline using those saved artifacts.
+- No internet connection is needed to use the Streamlit app locally after that.
+
 ## Dataset
 - Source: [SMS Spam Collection (PyCon 2016 Tutorial)](https://raw.githubusercontent.com/justmarkham/pycon-2016-tutorial/master/data/sms.tsv)
 - Test Accuracy: **~97%** (80/20 train/test split, `random_state=42`)
