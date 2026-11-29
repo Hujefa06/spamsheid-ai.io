@@ -82,9 +82,14 @@ st.subheader("Detect Spam Emails & SMS Instantly")
 
 st.divider()
 
-user_message = st.text_area("Paste your message here", height=200, key="message_input")
+user_message = st.text_area(
+    "Paste your email or SMS here...",
+    height=200,
+    placeholder="Paste your email or SMS here...",
+    key="message_input",
+)
 
-analyze_clicked = st.button("🔍 Analyze Message", type="primary")
+analyze_clicked = st.button("Analyze Email", type="primary")
 
 if analyze_clicked:
     if not user_message.strip():
@@ -99,12 +104,13 @@ if analyze_clicked:
         confidence_pct = confidence * 100
 
         if prediction == 1:
-            st.error(f"🚫 SPAM DETECTED — Confidence: {confidence_pct:.1f}%")
+            st.error(f"🚫 SPAM Detected — Confidence: {confidence_pct:.1f}%")
         else:
-            st.success(f"✅ LEGITIMATE MESSAGE — Confidence: {confidence_pct:.1f}%")
+            st.success(f"✅ Legitimate Email — Confidence: {confidence_pct:.1f}%")
 
         st.progress(min(max(confidence, 0.0), 1.0))
 
         suspicious_words = get_top_spam_keywords(model, vectorizer, features, top_n=5)
         if suspicious_words:
-            st.warning(f"⚠️ Suspicious keywords: {', '.join(suspicious_words)}")
+            highlighted = ", ".join(f"`{word}`" for word in suspicious_words)
+            st.warning(f"⚠️ Top Suspicious Keywords: {highlighted}")
