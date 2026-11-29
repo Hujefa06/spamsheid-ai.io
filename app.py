@@ -17,20 +17,30 @@ if not MODEL_PATH.exists() or not VECTORIZER_PATH.exists():
 st.set_page_config(page_title="Spam & Scam Detector", page_icon="🛡️", layout="centered")
 
 SPAM_SMS_EXAMPLE = (
-    "URGENT! You have won a FREE £1000 cash prize! "
-    "Text CLAIM to 80086 or call 09061701461 now to collect your reward!"
+    "URGENT NOTICE: Congratulations! Your mobile number has been randomly selected as today's "
+    "£1,000 CASH PRIZE winner in our weekly customer reward draw. To claim your free prize "
+    "before midnight, reply CLAIM to 80086 or call 09061701461 immediately. Standard msg rates apply."
 )
 SPAM_EMAIL_EXAMPLE = (
-    "URGENT SECURITY ALERT: Your account has been selected for an exclusive £500 cash bonus, "
-    "but unusual login activity was detected. Click http://verify-account-claim-now.com "
-    "to claim your reward and confirm your details immediately or your account will be closed."
+    "Dear Valued Customer,\n\n"
+    "URGENT SECURITY ALERT: Our automated fraud system detected unusual login activity on your "
+    "online banking account, and your account access has been temporarily limited. You have also "
+    "been selected to claim a £500 loyalty cash bonus upon verification.\n\n"
+    "Please click http://secure-verify-account-claim.com immediately to confirm your account "
+    "details and claim your cash reward, or your account will be permanently suspended within 24 hours.\n\n"
+    "Customer Security Team"
 )
 NORMAL_SMS_EXAMPLE = (
-    "Hey! Are we still meeting for lunch at 12:30 today? Let me know when you're on your way."
+    "Hey! Are we still meeting for lunch at 12:30 today near the downtown café? "
+    "I just finished my morning class and I'm walking over now. Let me know if you want me "
+    "to grab us a table outside before it gets busy."
 )
 NORMAL_EMAIL_EXAMPLE = (
-    "Hi everyone, I've shared the updated slides for tomorrow morning's project review. "
-    "Please let me know if you have any comments before our Friday meeting."
+    "Hi everyone,\n\n"
+    "I've uploaded the updated presentation slides and meeting agenda for tomorrow morning's "
+    "project review to our shared folder. Could you please look over the timeline section "
+    "before our sync on Friday afternoon and let me know if anything needs adjusting?\n\n"
+    "Thanks,\nAlex"
 )
 
 
@@ -245,10 +255,12 @@ def inject_custom_css() -> None:
                 0 0 24px rgba(16, 185, 129, 0.26);
         }
         .result-icon {
-            font-size: 3.1rem;
-            line-height: 1;
             text-align: center;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.65rem;
+        }
+        .result-icon img {
+            display: block;
+            margin: 0 auto;
         }
         .risk-title-high {
             color: #991b1b;
@@ -368,6 +380,13 @@ with st.sidebar:
 
     st.divider()
     st.subheader("Quick Test Examples")
+    st.markdown(
+        '<div style="text-align: center; margin: 0.35rem 0 0.9rem 0;">'
+        '<img src="https://cdn-icons-png.flaticon.com/512/2933/2933245.png" '
+        'width="80" alt="Cybersecurity Scan" />'
+        "</div>",
+        unsafe_allow_html=True,
+    )
     st.button(
         "📱 Spam SMS",
         use_container_width=True,
@@ -430,7 +449,9 @@ if analyze_clicked:
                 f"""
                 <div class="risk-dashboard">
                     <div class="risk-card risk-card-high">
-                        <div class="result-icon">🚨</div>
+                        <div class="result-icon">
+                            <img src="https://cdn-icons-png.flaticon.com/512/564/564619.png" width="100" alt="Spam Warning" />
+                        </div>
                         <h3 class="risk-title-high">🚨 SPAM DETECTED</h3>
                         <p class="risk-subtitle">
                             This message contains patterns commonly found in spam or phishing.
@@ -455,7 +476,9 @@ if analyze_clicked:
                 f"""
                 <div class="risk-dashboard">
                     <div class="risk-card risk-card-low">
-                        <div class="result-icon">🛡️</div>
+                        <div class="result-icon">
+                            <img src="https://cdn-icons-png.flaticon.com/512/190/190411.png" width="100" alt="Safe Verified" />
+                        </div>
                         <h3 class="risk-title-low">✅ LEGITIMATE EMAIL</h3>
                         <p class="risk-subtitle">
                             We couldn't find common spam patterns in this message.
