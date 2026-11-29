@@ -82,11 +82,43 @@ def inject_custom_css() -> None:
         """
         <style>
         .stApp {
-            background-color: #f8f9fa;
+            background:
+                radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.35) 0%, transparent 42%),
+                radial-gradient(circle at 88% 15%, rgba(168, 85, 247, 0.38) 0%, transparent 45%),
+                radial-gradient(circle at 55% 88%, rgba(34, 211, 238, 0.25) 0%, transparent 48%),
+                linear-gradient(135deg, #0f172a 0%, #1e1b4b 45%, #2563eb 82%, #0891b2 100%);
+            background-attachment: fixed;
+            color: #f8fafc;
+        }
+        [data-testid="stHeader"] {
+            background: transparent;
         }
         [data-testid="stSidebar"] {
-            background-color: #ffffff;
-            border-right: 1px solid #e2e8f0;
+            background: rgba(10, 15, 35, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-right: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        [data-testid="stSidebar"] * {
+            color: #e2e8f0;
+        }
+        [data-testid="stSidebar"] h1,
+        [data-testid="stSidebar"] h2,
+        [data-testid="stSidebar"] h3 {
+            color: #ffffff;
+        }
+        [data-testid="stSidebar"] div.stButton > button {
+            background: rgba(255, 255, 255, 0.08);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 10px;
+            backdrop-filter: blur(8px);
+            transition: all 0.18s ease;
+        }
+        [data-testid="stSidebar"] div.stButton > button:hover {
+            background: rgba(56, 189, 248, 0.22);
+            border-color: rgba(125, 211, 252, 0.55);
+            color: #ffffff;
         }
         .block-container {
             padding-top: 2.5rem;
@@ -95,78 +127,105 @@ def inject_custom_css() -> None:
         }
         .hero-badge {
             display: inline-block;
-            background-color: #e0f2fe;
-            color: #0369a1;
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(186, 230, 253, 0.4);
+            color: #e0f2fe;
             font-size: 0.78rem;
             font-weight: 700;
-            letter-spacing: 0.04em;
+            letter-spacing: 0.05em;
             text-transform: uppercase;
-            padding: 0.3rem 0.75rem;
+            padding: 0.35rem 0.85rem;
             border-radius: 999px;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.85rem;
         }
         .hero-title {
-            color: #0f172a;
-            font-size: 2.45rem;
+            color: #ffffff;
+            font-size: 2.55rem;
             font-weight: 800;
             line-height: 1.15;
-            margin: 0 0 0.5rem 0;
+            margin: 0 0 0.55rem 0;
             letter-spacing: -0.02em;
+            text-shadow: 0 4px 20px rgba(15, 23, 42, 0.35);
         }
         .hero-subtitle {
-            color: #475569;
-            font-size: 1.05rem;
+            color: #e2e8f0;
+            font-size: 1.06rem;
             line-height: 1.55;
-            margin: 0 0 1.5rem 0;
+            margin: 0 0 1.6rem 0;
         }
         [data-testid="stTextArea"] > div > div {
-            background-color: #ffffff;
-            border: 1px solid #cbd5e1;
-            border-radius: 12px;
-            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
-            padding: 0.25rem;
+            background: rgba(255, 255, 255, 0.84);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            border-radius: 16px;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.25);
+            padding: 0.35rem;
         }
         [data-testid="stTextArea"] textarea {
-            background-color: #ffffff;
+            background: transparent;
             color: #0f172a;
-            font-size: 0.98rem;
-            line-height: 1.55;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        [data-testid="stTextArea"] textarea::placeholder {
+            color: #64748b;
         }
         [data-testid="stTextArea"] > div > div:focus-within {
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+            border-color: #38bdf8;
+            box-shadow:
+                0 0 0 3px rgba(56, 189, 248, 0.35),
+                0 14px 36px rgba(15, 23, 42, 0.3);
         }
         div.stButton > button[kind="primary"] {
-            background-color: #0f172a;
+            background: linear-gradient(135deg, #00c6ff 0%, #3b82f6 45%, #8b5cf6 100%);
             color: #ffffff;
-            border: none;
-            border-radius: 10px;
-            padding: 0.7rem 1.25rem;
-            font-weight: 600;
-            font-size: 1rem;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
-            transition: all 0.15s ease;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 14px;
+            padding: 0.8rem 1.35rem;
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: 0.01em;
+            box-shadow:
+                0 10px 28px rgba(59, 130, 246, 0.45),
+                0 0 18px rgba(139, 92, 246, 0.35);
+            transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
         }
         div.stButton > button[kind="primary"]:hover {
-            background-color: #1e293b;
-            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2);
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+            box-shadow:
+                0 14px 34px rgba(59, 130, 246, 0.6),
+                0 0 26px rgba(139, 92, 246, 0.5);
+        }
+        div.stButton > button[kind="primary"]:active {
+            transform: translateY(0);
         }
         .risk-card {
-            border-radius: 14px;
-            padding: 1.35rem 1.5rem;
+            border-radius: 18px;
+            padding: 1.45rem 1.6rem;
             margin-top: 0.75rem;
-            margin-bottom: 0.85rem;
-            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+            margin-bottom: 0.9rem;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
         }
         .risk-card-high {
-            background: linear-gradient(135deg, #fef2f2 0%, #fff7ed 100%);
-            border: 1px solid #fecaca;
-            border-left: 6px solid #dc2626;
+            background: rgba(255, 245, 245, 0.9);
+            border: 1px solid rgba(254, 202, 202, 0.9);
+            border-left: 7px solid #ef4444;
+            box-shadow:
+                0 14px 36px rgba(15, 23, 42, 0.28),
+                0 0 24px rgba(239, 68, 68, 0.28);
         }
         .risk-card-low {
-            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
-            border: 1px solid #bbf7d0;
-            border-left: 6px solid #16a34a;
+            background: rgba(240, 253, 244, 0.9);
+            border: 1px solid rgba(187, 247, 208, 0.9);
+            border-left: 7px solid #10b981;
+            box-shadow:
+                0 14px 36px rgba(15, 23, 42, 0.28),
+                0 0 24px rgba(16, 185, 129, 0.26);
         }
         .risk-header {
             display: flex;
@@ -174,17 +233,17 @@ def inject_custom_css() -> None:
             align-items: center;
             flex-wrap: wrap;
             gap: 0.5rem;
-            margin-bottom: 0.45rem;
+            margin-bottom: 0.5rem;
         }
         .risk-title-high {
             color: #991b1b;
-            font-size: 1.35rem;
+            font-size: 1.4rem;
             font-weight: 800;
             margin: 0;
         }
         .risk-title-low {
-            color: #166534;
-            font-size: 1.35rem;
+            color: #065f46;
+            font-size: 1.4rem;
             font-weight: 800;
             margin: 0;
         }
@@ -192,25 +251,34 @@ def inject_custom_css() -> None:
             background-color: #fee2e2;
             color: #991b1b;
             font-weight: 700;
-            font-size: 0.88rem;
-            padding: 0.3rem 0.75rem;
+            font-size: 0.9rem;
+            padding: 0.32rem 0.85rem;
             border-radius: 999px;
             border: 1px solid #fca5a5;
         }
         .confidence-pill-low {
-            background-color: #dcfce7;
-            color: #166534;
+            background-color: #d1fae5;
+            color: #065f46;
             font-weight: 700;
-            font-size: 0.88rem;
-            padding: 0.3rem 0.75rem;
+            font-size: 0.9rem;
+            padding: 0.32rem 0.85rem;
             border-radius: 999px;
-            border: 1px solid #86efac;
+            border: 1px solid #6ee7b7;
         }
         .risk-subtitle {
-            color: #334155;
-            font-size: 0.98rem;
+            color: #1e293b;
+            font-size: 1rem;
             margin: 0;
             line-height: 1.5;
+        }
+        [data-testid="stAlert"] {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 14px !important;
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22);
+        }
+        hr {
+            border-color: rgba(255, 255, 255, 0.2) !important;
         }
         </style>
         """,
