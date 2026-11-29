@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpamShield AI 🛡️ — Spam & Scam Detector</title>
+  <style>
+    :root {
+      --bg-primary: #060913;
+      --bg-card: rgba(15, 23, 42, 0.78);
+      --border-subtle: rgba(56, 189, 248, 0.22);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-cyan: #38bdf8;
+      --accent-blue: #2563eb;
+      --accent-emerald: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      color: var(--text-primary);
+      background-color: var(--bg-primary);
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.22), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(16, 185, 129, 0.14), transparent 45%),
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 780px;
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 56px 40px 44px;
+      text-align: center;
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.55),
+        0 0 40px rgba(37, 99, 235, 0.14);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent-cyan);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 10px var(--accent-emerald);
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+
+    .title-gradient {
+      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+      color: var(--text-secondary);
+      max-width: 540px;
+      margin: 0 auto 38px;
+      line-height: 1.6;
+    }
+
+    .cta-wrap {
+      margin-bottom: 42px;
+    }
+
+    .launch-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px 44px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      box-shadow:
+        0 14px 34px rgba(37, 99, 235, 0.42),
+        0 0 24px rgba(14, 165, 233, 0.25);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .launch-btn:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.08);
+      box-shadow:
+        0 20px 42px rgba(37, 99, 235, 0.55),
+        0 0 32px rgba(56, 189, 248, 0.4);
+    }
+
+    .launch-btn:active {
+      transform: translateY(0);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 32px;
+      text-align: left;
+    }
+
+    .feature-card {
+      background: rgba(2, 6, 23, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .feature-card strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .feature-card span {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      display: block;
+    }
+
+    .footer {
+      font-size: 0.88rem;
+      color: #64748b;
+    }
+
+    .footer a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 40px 22px 32px;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .launch-btn {
+        width: 100%;
+        padding: 18px 24px;
+        font-size: 1.12rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="badge">
+      <span class="dot" aria-hidden="true"></span>
+      AI Threat &amp; Phishing Scanner
+    </div>
+
+    <h1><span class="title-gradient">SpamShield AI</span> 🛡️</h1>
+    <p class="subtitle">Detect Spam Emails and Scams instantly.</p>
+
+    <div class="cta-wrap">
+      <a
+        class="launch-btn"
+        href="https://spamsheid-aiio-6wfsgcddnaaz3ptbappdrax.streamlit.app/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        🚀 Launch Live App
+      </a>
+    </div>
+
+    <section class="features" aria-label="Highlights">
+      <div class="feature-card">
+        <strong>98.2% Test Accuracy</strong>
+        <span>Powered by TF-IDF (1–2 n-grams) and Multinomial Naive Bayes.</span>
+      </div>
+      <div class="feature-card">
+        <strong>Risk Assessment Score</strong>
+        <span>Clear High Risk / Low Risk verdict with ML confidence meter.</span>
+      </div>
+      <div class="feature-card">
+        <strong>Keyword Detection</strong>
+        <span>Highlights the top 5 spam-triggering terms found in your text.</span>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Open-source ML project on
+      <a href="https://github.com/Hujefa06/spamsheid-ai.io" target="_blank" rel="noopener noreferrer">
+        GitHub (Hujefa06/spamsheid-ai.io)
+      </a>
+    </footer>
+  </main>
+</body>
+</html>
