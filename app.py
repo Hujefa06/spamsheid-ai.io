@@ -16,13 +16,21 @@ if not MODEL_PATH.exists() or not VECTORIZER_PATH.exists():
 
 st.set_page_config(page_title="Spam & Scam Detector", page_icon="🛡️", layout="centered")
 
-SPAM_EXAMPLE = (
-    "URGENT! Congratulations, you have been selected to win a FREE £1000 cash prize! "
+SPAM_SMS_EXAMPLE = (
+    "URGENT! You have won a FREE £1000 cash prize! "
     "Text CLAIM to 80086 or call 09061701461 now to collect your reward!"
 )
-HAM_EXAMPLE = (
-    "Hey! Are we still meeting for coffee at 3pm today? Let me know if you want me "
-    "to bring the project notes along."
+SPAM_EMAIL_EXAMPLE = (
+    "URGENT SECURITY ALERT: Your account has been selected for an exclusive £500 cash bonus, "
+    "but unusual login activity was detected. Click http://verify-account-claim-now.com "
+    "to claim your reward and confirm your details immediately or your account will be closed."
+)
+NORMAL_SMS_EXAMPLE = (
+    "Hey! Are we still meeting for lunch at 12:30 today? Let me know when you're on your way."
+)
+NORMAL_EMAIL_EXAMPLE = (
+    "Hi everyone, I've shared the updated slides for tomorrow morning's project review. "
+    "Please let me know if you have any comments before our Friday meeting."
 )
 
 
@@ -203,73 +211,131 @@ def inject_custom_css() -> None:
         div.stButton > button[kind="primary"]:active {
             transform: translateY(0);
         }
-        .risk-card {
-            border-radius: 18px;
-            padding: 1.45rem 1.6rem;
+        .risk-dashboard {
+            display: grid;
+            grid-template-columns: 1.55fr 1fr;
+            gap: 1rem;
+            align-items: stretch;
             margin-top: 0.75rem;
             margin-bottom: 0.9rem;
+        }
+        .risk-card {
+            border-radius: 18px;
+            padding: 1.4rem 1.5rem;
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
         .risk-card-high {
-            background: rgba(255, 245, 245, 0.9);
-            border: 1px solid rgba(254, 202, 202, 0.9);
+            background: rgba(255, 245, 245, 0.92);
+            border: 1px solid rgba(254, 202, 202, 0.95);
             border-left: 7px solid #ef4444;
             box-shadow:
                 0 14px 36px rgba(15, 23, 42, 0.28),
                 0 0 24px rgba(239, 68, 68, 0.28);
         }
         .risk-card-low {
-            background: rgba(240, 253, 244, 0.9);
-            border: 1px solid rgba(187, 247, 208, 0.9);
+            background: rgba(240, 253, 244, 0.92);
+            border: 1px solid rgba(187, 247, 208, 0.95);
             border-left: 7px solid #10b981;
             box-shadow:
                 0 14px 36px rgba(15, 23, 42, 0.28),
                 0 0 24px rgba(16, 185, 129, 0.26);
         }
-        .risk-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 0.5rem;
+        .result-icon {
+            font-size: 3.1rem;
+            line-height: 1;
+            text-align: center;
             margin-bottom: 0.5rem;
         }
         .risk-title-high {
             color: #991b1b;
-            font-size: 1.4rem;
+            font-size: 1.38rem;
             font-weight: 800;
-            margin: 0;
+            text-align: center;
+            margin: 0 0 0.45rem 0;
+            letter-spacing: 0.01em;
         }
         .risk-title-low {
             color: #065f46;
-            font-size: 1.4rem;
+            font-size: 1.38rem;
             font-weight: 800;
-            margin: 0;
-        }
-        .confidence-pill-high {
-            background-color: #fee2e2;
-            color: #991b1b;
-            font-weight: 700;
-            font-size: 0.9rem;
-            padding: 0.32rem 0.85rem;
-            border-radius: 999px;
-            border: 1px solid #fca5a5;
-        }
-        .confidence-pill-low {
-            background-color: #d1fae5;
-            color: #065f46;
-            font-weight: 700;
-            font-size: 0.9rem;
-            padding: 0.32rem 0.85rem;
-            border-radius: 999px;
-            border: 1px solid #6ee7b7;
+            text-align: center;
+            margin: 0 0 0.45rem 0;
+            letter-spacing: 0.01em;
         }
         .risk-subtitle {
             color: #1e293b;
-            font-size: 1rem;
+            font-size: 0.95rem;
+            text-align: center;
             margin: 0;
             line-height: 1.5;
+        }
+        .score-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            border-radius: 18px;
+            padding: 1.3rem 1.25rem;
+            box-shadow: 0 14px 36px rgba(15, 23, 42, 0.24);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .score-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #475569;
+            margin-bottom: 0.35rem;
+        }
+        .score-value-high {
+            font-size: 2.1rem;
+            font-weight: 800;
+            color: #dc2626;
+            line-height: 1.1;
+            margin-bottom: 0.65rem;
+        }
+        .score-value-low {
+            font-size: 2.1rem;
+            font-weight: 800;
+            color: #059669;
+            line-height: 1.1;
+            margin-bottom: 0.65rem;
+        }
+        .gauge-track {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 0.65rem;
+        }
+        .gauge-fill-high {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #f97316 0%, #dc2626 100%);
+        }
+        .gauge-fill-low {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #34d399 0%, #059669 100%);
+        }
+        .score-confidence {
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: #334155;
+        }
+        @media (max-width: 640px) {
+            .risk-dashboard {
+                grid-template-columns: 1fr;
+            }
         }
         [data-testid="stAlert"] {
             backdrop-filter: blur(10px);
@@ -303,22 +369,28 @@ with st.sidebar:
     st.divider()
     st.subheader("Quick Test Examples")
     st.button(
-        "Spam Example",
+        "📱 Spam SMS",
         use_container_width=True,
         on_click=set_message_text,
-        args=(SPAM_EXAMPLE,),
+        args=(SPAM_SMS_EXAMPLE,),
     )
     st.button(
-        "Ham Example",
+        "📧 Spam Email",
         use_container_width=True,
         on_click=set_message_text,
-        args=(HAM_EXAMPLE,),
+        args=(SPAM_EMAIL_EXAMPLE,),
     )
     st.button(
-        "Clear",
+        "✅ Normal SMS",
         use_container_width=True,
         on_click=set_message_text,
-        args=("",),
+        args=(NORMAL_SMS_EXAMPLE,),
+    )
+    st.button(
+        "💼 Normal Email",
+        use_container_width=True,
+        on_click=set_message_text,
+        args=(NORMAL_EMAIL_EXAMPLE,),
     )
 
 st.markdown('<span class="hero-badge">🛡️ AI Risk Assessment</span>', unsafe_allow_html=True)
@@ -350,40 +422,58 @@ if analyze_clicked:
         probabilities = model.predict_proba(features)[0]
         confidence = float(probabilities[prediction])
         confidence_pct = confidence * 100
+        spam_probability = float(probabilities[1])
+        threat_score = max(1, min(99, round(spam_probability * 100)))
 
         if prediction == 1:
             st.markdown(
                 f"""
-                <div class="risk-card risk-card-high">
-                    <div class="risk-header">
-                        <h3 class="risk-title-high">🔴 High Risk: Potential Spam</h3>
-                        <span class="confidence-pill-high">Confidence: {confidence_pct:.1f}%</span>
+                <div class="risk-dashboard">
+                    <div class="risk-card risk-card-high">
+                        <div class="result-icon">🚨</div>
+                        <h3 class="risk-title-high">🚨 SPAM DETECTED</h3>
+                        <p class="risk-subtitle">
+                            This message contains patterns commonly found in spam or phishing.
+                        </p>
                     </div>
-                    <p class="risk-subtitle">
-                        This message contains patterns commonly found in spam or phishing.
-                    </p>
+                    <div class="score-card">
+                        <div class="score-label">Risk Assessment</div>
+                        <div class="score-value-high">Threat Score: {threat_score}/100</div>
+                        <div class="gauge-track">
+                            <div class="gauge-fill-high" style="width: {threat_score}%;"></div>
+                        </div>
+                        <div class="score-confidence">Model Confidence: {confidence_pct:.1f}%</div>
+                    </div>
                 </div>
                 """,
                 unsafe_allow_html=True,
             )
-            st.progress(min(max(confidence, 0.0), 1.0))
+            st.progress(threat_score / 100)
             st.info("What to do now: Be cautious and verify the sender before clicking any links.")
         else:
             st.markdown(
                 f"""
-                <div class="risk-card risk-card-low">
-                    <div class="risk-header">
-                        <h3 class="risk-title-low">✅ Low Risk: Looks Safe</h3>
-                        <span class="confidence-pill-low">Confidence: {confidence_pct:.1f}%</span>
+                <div class="risk-dashboard">
+                    <div class="risk-card risk-card-low">
+                        <div class="result-icon">🛡️</div>
+                        <h3 class="risk-title-low">✅ LEGITIMATE EMAIL</h3>
+                        <p class="risk-subtitle">
+                            We couldn't find common spam patterns in this message.
+                        </p>
                     </div>
-                    <p class="risk-subtitle">
-                        We couldn't find common spam patterns in this message.
-                    </p>
+                    <div class="score-card">
+                        <div class="score-label">Risk Assessment</div>
+                        <div class="score-value-low">Threat Score: {threat_score}/100</div>
+                        <div class="gauge-track">
+                            <div class="gauge-fill-low" style="width: {threat_score}%;"></div>
+                        </div>
+                        <div class="score-confidence">Model Confidence: {confidence_pct:.1f}%</div>
+                    </div>
                 </div>
                 """,
                 unsafe_allow_html=True,
             )
-            st.progress(min(max(confidence, 0.0), 1.0))
+            st.progress(threat_score / 100)
             st.info("What to do now: This looks safe, but always stay alert.")
 
         suspicious_words = get_top_spam_keywords(
