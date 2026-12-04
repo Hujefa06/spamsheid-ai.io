@@ -10,7 +10,7 @@ An interactive machine learning web application built with **Streamlit** and **s
 
 ## Preview
 
-![SpamShield AI UI Preview](https://placehold.co/900x460/0E1117/FAFAFA?text=SpamShield+AI+UI+Screenshot+%2F+GIF+Placeholder)
+![SpamShield AI Application Preview](spamshield-preview.png)
 
 *(Replace the placeholder above with a screenshot or GIF of your deployed Streamlit app.)*
 
