@@ -10,9 +10,13 @@ An interactive machine learning web application built with **Streamlit** and **s
 
 ## Preview
 
-![SpamShield AI Application Preview](spamshield-preview.png)
+### SpamShield AI – Application Screenshot
 
-*(Replace the placeholder above with a screenshot or GIF of your deployed Streamlit app.)*
+![SpamShield AI Application](ETA%20Capstone%20.png)
+
+### Additional Project Screenshot
+
+![SpamShield AI Screenshot 2](ETA%20Capstone%20pic%202.png)
 
 ---
 
